@@ -304,14 +304,21 @@ book-blog/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── app/
-│   ├── api/v1/          # API 라우터
-│   ├── core/            # 설정, 보안, DB
-│   ├── models/          # SQLAlchemy 모델
-│   ├── schemas/         # Pydantic 스키마
-│   ├── services/        # 비즈니스 로직
-│   └── utils/           # 유틸리티
-├── data/                # SQLite DB
-└── tests/postman/       # Postman 컬렉션
+│   ├── config.py              # 환경변수 설정 (Settings 클래스)
+│   ├── database.py            # DB 연결, get_db() 의존성
+│   ├── security.py            # 비밀번호 해싱(hashlib), JWT 토큰
+│   ├── models.py              # SQLAlchemy 모델 (9개 테이블)
+│   ├── schemas.py             # Pydantic 스키마 (요청/응답)
+│   └── routers/
+│       ├── auth.py            # 회원가입, 로그인, 로그아웃, 탈퇴
+│       ├── posts.py           # 게시글 CRUD, AI 태그 생성
+│       ├── comments.py        # 댓글, 대댓글 CRUD
+│       ├── likes.py           # 좋아요, 좋아요 취소
+│       ├── follows.py         # 팔로우, 언팔로우, 팔로워/팔로잉 목록
+│       ├── search.py          # 제목/태그/ISBN 검색
+│       └── recommendations.py # 태그 기반 추천 알고리즘
+├── data/                      # SQLite DB
+└── tests/postman/             # Postman 컬렉션
 ```
 
 ## ⚠️ 주의사항
