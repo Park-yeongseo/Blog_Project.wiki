@@ -18,114 +18,62 @@
 ## 📊 데이터베이스 테이블
 
 ### Users
-```sql
-CREATE TABLE users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username VARCHAR(50) UNIQUE NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
-    bio TEXT,
-    total_views INTEGER DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    is_deleted BOOLEAN DEFAULT 0
-);
-```
+- id
+- username
+- email
+- password_hash
+- bio (기본값: "사용자가 소개를 입력하지 않았습니다.")
+- total_views
+- created_at
 
 ### Posts
-```sql
-CREATE TABLE posts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
-    title VARCHAR(200) NOT NULL,
-    content TEXT NOT NULL,
-    isbn VARCHAR(13),
-    book_title VARCHAR(200),
-    views INTEGER DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id)
-);
-```
+- id
+- user_id
+- title
+- content
+- isbn
+- views
+- created_at
 
 ### Tags
-```sql
-CREATE TABLE tags (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name VARCHAR(50) UNIQUE NOT NULL,
-    usage_count INTEGER DEFAULT 0
-);
-```
+- id
+- name
+- usage_count
 
 ### PostTags
-```sql
-CREATE TABLE post_tags (
-    post_id INTEGER NOT NULL,
-    tag_id INTEGER NOT NULL,
-    PRIMARY KEY (post_id, tag_id),
-    FOREIGN KEY (post_id) REFERENCES posts(id),
-    FOREIGN KEY (tag_id) REFERENCES tags(id)
-);
-```
+- post_id
+- tag_id
 
 ### Comments
-```sql
-CREATE TABLE comments (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    post_id INTEGER NOT NULL,
-    user_id INTEGER NOT NULL,
-    parent_id INTEGER NULL,
-    content TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (post_id) REFERENCES posts(id),
-    FOREIGN KEY (parent_id) REFERENCES comments(id)
-);
-```
+- id
+- post_id
+- user_id
+- parent_id (nullable, 대댓글용)
+- content
+- created_at
+- depth (0 또는 1, 대댓글 깊이 제한)
 
 ### Likes
-```sql
-CREATE TABLE likes (
-    user_id INTEGER NOT NULL,
-    post_id INTEGER NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (user_id, post_id),
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (post_id) REFERENCES posts(id)
-);
-```
+- user_id
+- post_id
+- created_at
 
 ### Follows
-```sql
-CREATE TABLE follows (
-    follower_id INTEGER NOT NULL,
-    following_id INTEGER NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (follower_id, following_id),
-    FOREIGN KEY (follower_id) REFERENCES users(id),
-    FOREIGN KEY (following_id) REFERENCES users(id)
-);
-```
+- follower_id (팔로우 하는 사람)
+- following_id (팔로우 당하는 사람)
+- created_at
 
 ### Books
-```sql
-CREATE TABLE books (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    isbn VARCHAR(13) UNIQUE NOT NULL,
-    title VARCHAR(200) NOT NULL,
-    author VARCHAR(100),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
+- id
+- isbn
+- title
+- author
+- created_at
 
 ### UserTagPreferences
-```sql
-CREATE TABLE user_tag_preferences (
-    user_id INTEGER NOT NULL,
-    tag_id INTEGER NOT NULL,
-    frequency INTEGER DEFAULT 1,
-    PRIMARY KEY (user_id, tag_id),
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (tag_id) REFERENCES tags(id)
-);
-```
+- user_id
+- tag_id
+- frequency
 
 ## 📅 개발 일정
 
