@@ -110,36 +110,45 @@ class PasswordHasher:
 
 ## 📝 주요 API 엔드포인트
 
-### 인증
-- `POST /api/v1/auth/signup`
-- `POST /api/v1/auth/login`
-- `POST /api/v1/auth/logout`
-- `DELETE /api/v1/auth/withdraw`
+### 인증 (auth.py)
+- `POST /auth/signup`
+- `POST /auth/login`
+- `POST /auth/logout`
+- `DELETE /auth/withdraw`
 
-### 게시글
-- `GET /api/v1/posts?page=1&limit=10`
-- `POST /api/v1/posts` (AI 태그 자동 생성)
-- `GET /api/v1/posts/:id`
-- `PUT /api/v1/posts/:id`
-- `DELETE /api/v1/posts/:id`
+### 게시글 (posts.py)
+- `GET /posts?page=1&limit=10`
+- `POST /posts` (AI 태그 자동 생성)
+- `GET /posts/{post_id}`
+- `PUT /posts/{post_id}`
+- `DELETE /posts/{post_id}`
+- `GET /posts/{post_id}/related`
 
-### 검색
-- `GET /api/v1/search?q=<query>&type=<title|tag|isbn>`
+### 댓글 (comments.py)
+- `POST /posts/{post_id}/comments`
+- `GET /posts/{post_id}/comments`
+- `PUT /comments/{comment_id}`
+- `DELETE /comments/{comment_id}`
 
-### 댓글
-- `POST /api/v1/posts/:id/comments`
-- `GET /api/v1/posts/:id/comments`
+### 좋아요 (likes.py)
+- `POST /posts/{post_id}/like`
+- `DELETE /posts/{post_id}/unlike`
+- `GET /posts/{post_id}/likes`
 
-### 좋아요
-- `POST /api/v1/posts/:id/like`
-- `DELETE /api/v1/posts/:id/unlike`
+### 팔로우 (follows.py)
+- `POST /users/{user_id}/follow`
+- `DELETE /users/{user_id}/unfollow`
+- `GET /users/{user_id}/followers`
+- `GET /users/{user_id}/following`
+- `GET /users/{user_id}/follow-status`
 
-### 팔로우
-- `POST /api/v1/users/:id/follow`
-- `DELETE /api/v1/users/:id/unfollow`
+### 검색 (search.py)
+- `GET /search?q=<query>&type=<title|tag|isbn>&page=1`
 
-### 추천
-- `GET /api/v1/recommendations`
+### 추천 (recommendations.py)
+- `GET /recommendations`
+- `GET /recommendations/tag-based`
+- `GET /recommendations/popular`
 
 ## 🔍 추천 알고리즘
 
